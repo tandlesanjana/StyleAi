@@ -1,40 +1,59 @@
-# StyleAI — Your Personal AI Stylist
+<div align="center">
 
-StyleAI is an AI-powered fashion styling web app that helps users explore outfit ideas, get personalized recommendations, and organize their style preferences and wardrobe.
+# ✨ StyleAI
 
-**Live app:** https://styleai-3778.ai.studio  
-**GitHub:** https://github.com/tandlesanjana/StyleAi
+### Your personal AI stylist
 
-## Features
+**Discover your style. Dress with confidence.**
 
-- **AI outfit generator** — get outfit recommendations based on style, occasion, weather, colours, and other preferences.
-- **Photo stylist** — get styling suggestions based on an uploaded image.
-- **Skin tone analyzer** — explore colour and styling guidance.
-- **Wardrobe manager** — organize clothing items and use them in AI-assisted outfit combinations.
-- **Saved looks** — keep favourite outfit recommendations.
-- **Style history** — revisit recent recommendations.
-- **Fashion chatbot** — ask fashion and styling questions.
-- **User accounts and profile** — sign in and save personal styling preferences and app data.
+Explore outfit ideas, get AI-powered styling suggestions, and keep your wardrobe inspiration organised — all in one place.
 
-Some personal features require signing in.
+[🌐 Open StyleAI](https://styleai-3778.ai.studio) · [💻 View source](https://github.com/tandlesanjana/StyleAi)
 
-## Tech stack
+![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-Ready-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-Powered-646CFF?logo=vite&logoColor=white)
+![Gemini](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?logo=googlegemini&logoColor=white)
 
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS
-- Node.js and Express
-- Google Gemini API (@google/genai)
-- SQLite for server-side user data
-- Lucide React icons
+</div>
 
-## Getting started
+---
 
-### Prerequisites
+## 💗 About the project
+
+StyleAI is an AI-powered fashion styling web application designed to make everyday outfit decisions more creative and convenient. Get inspiration for different occasions, explore colours that complement you, and organise looks that match your personal taste.
+
+## ✨ What you can do
+
+| Feature | Description |
+| --- | --- |
+| 👗 **AI Outfit Generator** | Generate outfit ideas based on your style, occasion, weather, colours, and preferences. |
+| 📸 **Photo Stylist** | Upload an image and receive AI-assisted styling suggestions. |
+| 🎨 **Skin Tone Analyzer** | Explore colour and styling guidance based on your skin tone. |
+| 🧥 **Wardrobe Manager** | Organise clothing items and create outfit combinations from your wardrobe. |
+| 💖 **Saved Looks** | Keep your favourite outfit ideas in one place. |
+| 🕘 **Style History** | Revisit previous styling recommendations. |
+| 💬 **Fashion Chatbot** | Ask questions and get help with fashion and styling. |
+| 👤 **Profile & Accounts** | Sign in to save personal preferences and app data. |
+
+> Some personal features require you to sign in.
+
+## 🛠️ Built with
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS |
+| Backend | Node.js, Express |
+| AI | Google Gemini API (`@google/genai`) |
+| Database | SQLite |
+| Icons | Lucide React |
+
+## 🚀 Run it locally
+
+### Requirements
 
 - Node.js and npm (or Bun)
-- A Google Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
+- A [Google Gemini API key](https://aistudio.google.com/apikey)
 
 ### 1. Clone the repository
 
@@ -49,26 +68,24 @@ cd StyleAi
 npm install
 ```
 
-### 3. Configure environment variables
+### 3. Set up environment variables
 
-Create a local `.env` file in the project root. Use `.env.example` as a reference.
+Create a `.env` file in the project root, using `.env.example` as your guide.
 
-At minimum, configure:
+At minimum, add:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
 APP_URL=http://localhost:3000
 ```
 
-Keep your real API key private. Never commit `.env`, API keys, passwords, or other secrets to GitHub. The repository's `.gitignore` is configured to exclude local environment files.
-
-### 4. Run the development server
+### 4. Start the development server
 
 ```bash
 npm run dev
 ```
 
-Open the local address printed in your terminal.
+Open the local URL shown in your terminal.
 
 ### 5. Build for production
 
@@ -77,35 +94,42 @@ npm run build
 npm start
 ```
 
-## Environment variables
+## 🔐 Environment variables
 
-| Variable | Purpose |
+| Variable | What it is used for |
 | --- | --- |
-| `GEMINI_API_KEY` | Server-side Gemini API access for AI styling features. |
+| `GEMINI_API_KEY` | Server-side access to Gemini AI features. |
 | `APP_URL` | Public app origin, used for origin checks and password-reset links. |
 | `ALLOWED_ORIGINS` | Optional comma-separated list of additional trusted origins. |
-| `RESEND_API_KEY` | Optional Resend API key for password-reset email delivery. |
+| `RESEND_API_KEY` | Optional Resend credential for password-reset emails. |
 | `EMAIL_FROM` | Optional sender address for password-reset emails. |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | Optional SMTP settings if using SMTP instead of Resend. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | Optional SMTP configuration if using SMTP instead of Resend. |
 
-Password-reset email delivery remains disabled until an email provider is configured. Do not add your Gemini key to `RESEND_API_KEY`; they are separate credentials.
+Password-reset email delivery stays disabled until an email provider is configured. The Gemini API key and Resend API key are different credentials.
 
-## Security notes
+## 🛡️ Security
 
-- Gemini requests are handled through the server; keep the API key in server-side environment variables or your hosting provider's secrets manager.
-- Do not publish a real `.env` file or paste secret values into source code.
-- Use HTTPS for a public deployment and set `APP_URL` to the exact deployed origin.
-- Review your hosting provider's data persistence and backup options before relying on it for long-term user data.
+- Keep your real API key in server-side environment variables or your hosting provider's secrets manager.
+- Never commit `.env`, API keys, passwords, or other secrets.
+- Keep `.env.example` limited to placeholder values.
+- Use HTTPS for public deployments and set `APP_URL` to the exact deployed origin.
+- Check your hosting provider's data-persistence and backup options before relying on it for long-term user data.
 
-## Project status
+## 🌷 Project status
 
-StyleAI is published as an evolving project. Features and design may continue to improve as the app is tested and refined.
+StyleAI is published and continuing to evolve. Features and design may be refined as the application is tested.
 
-## Author
+## 👩‍💻 About the creator
 
 **Tandle Sanjana**  
-Computer Science and Engineering (Data Science) student
+Computer Science and Engineering (Data Science)
 
 ---
 
-*StyleAI — Discover your style. Dress with confidence.*
+<div align="center">
+
+Made with 💗 and a love for technology, fashion, and creativity.
+
+**StyleAI — Discover your style. Dress with confidence.**
+
+</div>
