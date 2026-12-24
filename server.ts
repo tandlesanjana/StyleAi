@@ -752,6 +752,19 @@ function classifyGeminiError(error: unknown): {
   }
 
   if (
+    lower.includes('timeout') ||
+    lower.includes('timed out') ||
+    lower.includes('deadline exceeded')
+  ) {
+    return {
+      status: 504,
+      code: 'AI_TIMEOUT',
+      retryable: true,
+      message: 'The AI styling request took too long. Please try again; your previous results are preserved.',
+    };
+  }
+
+  if (
     errStr.includes('429') ||
     errStr.includes('RESOURCE_EXHAUSTED') ||
     lower.includes('quota') ||
