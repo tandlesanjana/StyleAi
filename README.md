@@ -1,6 +1,6 @@
 <div align="center">
 
-# ✨ StyleAI
+# [✨ StyleAI](https://styleai-3778.ai.studio)
 
 ### Your personal AI stylist
 
