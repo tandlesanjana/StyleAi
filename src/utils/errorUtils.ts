@@ -44,6 +44,14 @@ export const formatClientErrorMessage = (err: unknown): string => {
     return 'The AI styling service encountered a temporary error. Please try again in a moment.';
   }
 
+  if (
+    lower.includes('aborterror') ||
+    lower.includes('timed out') ||
+    lower.includes('timeout')
+  ) {
+    return 'This styling request took too long. Please try again; your previous results are preserved.';
+  }
+
   if (lower.includes('failed to fetch') || lower.includes('networkerror')) {
     return 'Unable to reach the StyleAI server. Please check your connection and try again.';
   }
