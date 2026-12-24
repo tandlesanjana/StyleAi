@@ -1,54 +1,66 @@
+<!-- StyleAI | Project README -->
+
 <div align="center">
 
-# [StyleAI](https://styleai-3778.ai.studio)
-### Your personal AI stylist
+<img src="https://capsule-render.vercel.app/api?type=waving&height=190&color=0:F8D9E3,48:DDD0FF,100:CDEAF4&text=StyleAI&fontColor=493B60&fontSize=48&fontAlignY=38&desc=YOUR%20PERSONAL%20AI%20STYLIST&descAlignY=61&descSize=15&animation=fadeIn" width="100%" alt="StyleAI — Your personal AI stylist"/>
 
-**Discover your style. Dress with confidence.**
+### Discover your style. Dress with confidence. ✨
 
-Explore outfit ideas, get AI-assisted styling suggestions, and organise wardrobe inspiration in one place.
+A fashion styling web app that brings AI-powered outfit inspiration and personal style tools together.
 
-[Open the live app](https://styleai-3778.ai.studio) · [View source code](https://github.com/tandlesanjana/StyleAi)
+<a href="https://styleai-3778.ai.studio"><img src="https://img.shields.io/badge/✨%20OPEN%20STYLEAI-Live%20Application-8B78C6?style=for-the-badge" alt="Open StyleAI"/></a>
+<a href="https://github.com/tandlesanjana/StyleAi"><img src="https://img.shields.io/badge/VIEW-SOURCE%20CODE-493B60?style=for-the-badge&logo=github&logoColor=white" alt="View source code"/></a>
 
-![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
-![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?logo=googlegemini&logoColor=white)
-![License](https://img.shields.io/badge/Status-Published-8A6D7B)
+<br/>
+
+<img src="https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
+<img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"/>
+<img src="https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite"/>
+<img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS"/>
+<img src="https://img.shields.io/badge/Google_Gemini-AI-8E75B2?style=flat-square&logo=googlegemini&logoColor=white" alt="Google Gemini"/>
+<img src="https://img.shields.io/badge/Node.js-Backend-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js"/>
+<img src="https://img.shields.io/badge/SQLite-Database-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"/>
 
 </div>
 
 ---
 
-## About
+## 🌸 The idea behind StyleAI
 
-StyleAI is an AI-powered fashion styling web application designed to make everyday outfit decisions more creative and convenient. It brings outfit inspiration, styling guidance and wardrobe organisation together in one interface.
+Choosing an outfit can be fun — but figuring out what works for an occasion, a colour palette or your personal style can take time.
 
-## Features
+**StyleAI** is an AI-powered fashion styling web application designed to make that process easier and more creative. It combines outfit inspiration, styling guidance and wardrobe organisation in one interface.
 
-| Feature | What it does |
+## 💫 What you can explore
+
+| Feature | Description |
 |---|---|
-| AI Outfit Generator | Generates outfit ideas using style, occasion, weather, colours and preferences. |
-| Photo Stylist | Accepts an image and provides AI-assisted styling suggestions. |
-| Skin Tone Analyzer | Offers colour and styling guidance based on skin tone. |
-| Wardrobe Manager | Helps organise clothing items and create outfit combinations. |
-| Saved Looks | Keeps favourite outfit ideas in one place. |
-| Style History | Makes previous styling recommendations accessible. |
-| Fashion Chatbot | Answers fashion and styling questions. |
-| Profile & Accounts | Supports sign-in and personal app features. |
+| 👗 **AI Outfit Generator** | Get outfit ideas based on style, occasion, weather, colours and preferences. |
+| 📸 **Photo Stylist** | Upload an image and receive AI-assisted styling suggestions. |
+| 🎨 **Skin Tone Analyzer** | Explore colour and styling guidance based on skin tone. |
+| 🧥 **Wardrobe Manager** | Organise clothing items and create outfit combinations. |
+| 💖 **Saved Looks** | Keep favourite outfit ideas together. |
+| 🕰️ **Style History** | Revisit previous styling recommendations. |
+| 💬 **Fashion Chatbot** | Ask questions and get fashion and styling guidance. |
+| 👤 **Personal Profile** | Access account-based and personal app features. |
 
-Some personal features require an account.
+<sub>Some personal features require an account.</sub>
 
-## Tech stack
+## 🪄 Built with
 
-| Layer | Technologies |
+<div align="center">
+
+| Area | Tools |
 |---|---|
-| Frontend | React 19, TypeScript, Vite, Tailwind CSS |
-| Backend | Node.js, Express |
-| AI integration | Google Gemini API via `@google/genai` |
-| Database | SQLite |
-| Icons & UI | Lucide React, Motion |
+| **Frontend** | React 19 · TypeScript · Vite · Tailwind CSS |
+| **Backend** | Node.js · Express |
+| **AI** | Google Gemini API · `@google/genai` |
+| **Database** | SQLite |
+| **Interface** | Lucide React · Motion |
 
-## Project structure
+</div>
+
+## 🗂️ Project structure
 
 ```text
 StyleAi/
@@ -69,9 +81,9 @@ StyleAi/
 └── vite.config.ts
 ```
 
-## Run locally
+## 🚀 Run it locally
 
-### Requirements
+### Prerequisites
 
 - Node.js
 - npm (or Bun)
@@ -90,7 +102,7 @@ cd StyleAi
 npm install
 ```
 
-### 3. Configure environment variables
+### 3. Add environment variables
 
 Create a `.env` file in the project root, using `.env.example` as a reference.
 
@@ -99,24 +111,22 @@ GEMINI_API_KEY=your_gemini_api_key
 APP_URL=http://localhost:3000
 ```
 
-Do not commit real credentials. Keep secrets in server-side environment variables or your hosting provider's secret manager.
-
 ### 4. Start the development server
 
 ```bash
 npm run dev
 ```
 
-Open the local URL printed in your terminal.
+Open the local URL shown in your terminal.
 
-### 5. Build and run for production
+### 5. Build for production
 
 ```bash
 npm run build
 npm start
 ```
 
-## Environment variables
+## 🔐 Environment & security
 
 | Variable | Purpose |
 |---|---|
@@ -127,30 +137,31 @@ npm start
 | `EMAIL_FROM` | Optional sender address |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | Optional SMTP configuration |
 
-Password-reset email delivery remains disabled until an email provider is configured. The Gemini API key and Resend API key are separate credentials.
-
-## Security notes
-
 - Never commit `.env`, API keys, passwords or other secrets.
 - Keep `.env.example` limited to placeholder values.
-- Use HTTPS for public deployments and set `APP_URL` to the exact deployed origin.
-- Review hosting-provider data persistence and backup options before relying on it for long-term user data.
+- Use HTTPS for public deployments and set `APP_URL` to the deployed origin.
+- Password-reset email delivery remains disabled until an email provider is configured.
+- The Gemini API key and Resend API key are separate credentials.
 
-## Project status
+## 🛠️ Project status
 
-StyleAI is published and continuing to evolve. Features and design may be refined as the application is tested.
+StyleAI is published and evolving. Features and design may be refined as the application is tested.
 
-## Creator
+## 👩‍💻 Created by
 
 **Tandle Sanjana**  
-B.Tech, Computer Science and Engineering (Data Science) · MLRITM
+B.Tech · Computer Science and Engineering (Data Science) · MLRITM
+
+[LinkedIn](https://www.linkedin.com/in/sanjana-tandle-8a3986294/) · [GitHub](https://github.com/tandlesanjana)
 
 ---
 
 <div align="center">
 
-Made with care and a love for technology, fashion and creativity.
+### A little technology, a little creativity, and a lot of personal style. 💗
 
-**StyleAI — Discover your style. Dress with confidence.**
+**[Try StyleAI](https://styleai-3778.ai.studio)**
+
+<img src="https://capsule-render.vercel.app/api?type=waving&height=100&section=footer&color=0:CDEAF4,50:DDD0FF,100:F8D9E3" width="100%" alt="Pastel footer"/>
 
 </div>
