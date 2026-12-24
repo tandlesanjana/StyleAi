@@ -1,58 +1,80 @@
 <div align="center">
 
-# [✨ StyleAI](https://styleai-3778.ai.studio)
-
+# [StyleAI](https://styleai-3778.ai.studio)
 ### Your personal AI stylist
 
 **Discover your style. Dress with confidence.**
 
-Explore outfit ideas, get AI-powered styling suggestions, and keep your wardrobe inspiration organised — all in one place.
+Explore outfit ideas, get AI-assisted styling suggestions, and organise wardrobe inspiration in one place.
 
-[🌐 Open StyleAI](https://styleai-3778.ai.studio) · [💻 View source](https://github.com/tandlesanjana/StyleAi)
+[Open the live app](https://styleai-3778.ai.studio) · [View source code](https://github.com/tandlesanjana/StyleAi)
 
 ![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-Ready-3178C6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-Powered-646CFF?logo=vite&logoColor=white)
-![Gemini](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?logo=googlegemini&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
+![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?logo=googlegemini&logoColor=white)
+![License](https://img.shields.io/badge/Status-Published-8A6D7B)
 
 </div>
 
 ---
 
-## 💗 About the project
+## About
 
-StyleAI is an AI-powered fashion styling web application designed to make everyday outfit decisions more creative and convenient. Get inspiration for different occasions, explore colours that complement you, and organise looks that match your personal taste.
+StyleAI is an AI-powered fashion styling web application designed to make everyday outfit decisions more creative and convenient. It brings outfit inspiration, styling guidance and wardrobe organisation together in one interface.
 
-## ✨ What you can do
+## Features
 
-| Feature | Description |
-| --- | --- |
-| 👗 **AI Outfit Generator** | Generate outfit ideas based on your style, occasion, weather, colours, and preferences. |
-| 📸 **Photo Stylist** | Upload an image and receive AI-assisted styling suggestions. |
-| 🎨 **Skin Tone Analyzer** | Explore colour and styling guidance based on your skin tone. |
-| 🧥 **Wardrobe Manager** | Organise clothing items and create outfit combinations from your wardrobe. |
-| 💖 **Saved Looks** | Keep your favourite outfit ideas in one place. |
-| 🕘 **Style History** | Revisit previous styling recommendations. |
-| 💬 **Fashion Chatbot** | Ask questions and get help with fashion and styling. |
-| 👤 **Profile & Accounts** | Sign in to save personal preferences and app data. |
+| Feature | What it does |
+|---|---|
+| AI Outfit Generator | Generates outfit ideas using style, occasion, weather, colours and preferences. |
+| Photo Stylist | Accepts an image and provides AI-assisted styling suggestions. |
+| Skin Tone Analyzer | Offers colour and styling guidance based on skin tone. |
+| Wardrobe Manager | Helps organise clothing items and create outfit combinations. |
+| Saved Looks | Keeps favourite outfit ideas in one place. |
+| Style History | Makes previous styling recommendations accessible. |
+| Fashion Chatbot | Answers fashion and styling questions. |
+| Profile & Accounts | Supports sign-in and personal app features. |
 
-> Some personal features require you to sign in.
+Some personal features require an account.
 
-## 🛠️ Built with
+## Tech stack
 
 | Layer | Technologies |
-| --- | --- |
+|---|---|
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS |
 | Backend | Node.js, Express |
-| AI | Google Gemini API (`@google/genai`) |
+| AI integration | Google Gemini API via `@google/genai` |
 | Database | SQLite |
-| Icons | Lucide React |
+| Icons & UI | Lucide React, Motion |
 
-## 🚀 Run it locally
+## Project structure
+
+```text
+StyleAi/
+├── src/
+│   ├── components/   # Reusable interface components
+│   ├── context/      # Application context
+│   ├── utils/        # Shared utilities
+│   ├── App.tsx       # Main application
+│   ├── main.tsx      # Frontend entry point
+│   └── types.ts      # TypeScript types
+├── server/
+│   ├── authStore.ts  # Authentication and data storage
+│   ├── emailService.ts
+│   └── security.ts
+├── public/
+├── server.ts         # Express server and API routes
+├── package.json
+└── vite.config.ts
+```
+
+## Run locally
 
 ### Requirements
 
-- Node.js and npm (or Bun)
+- Node.js
+- npm (or Bun)
 - A [Google Gemini API key](https://aistudio.google.com/apikey)
 
 ### 1. Clone the repository
@@ -68,16 +90,16 @@ cd StyleAi
 npm install
 ```
 
-### 3. Set up environment variables
+### 3. Configure environment variables
 
-Create a `.env` file in the project root, using `.env.example` as your guide.
-
-At minimum, add:
+Create a `.env` file in the project root, using `.env.example` as a reference.
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
 APP_URL=http://localhost:3000
 ```
+
+Do not commit real credentials. Keep secrets in server-side environment variables or your hosting provider's secret manager.
 
 ### 4. Start the development server
 
@@ -85,50 +107,49 @@ APP_URL=http://localhost:3000
 npm run dev
 ```
 
-Open the local URL shown in your terminal.
+Open the local URL printed in your terminal.
 
-### 5. Build for production
+### 5. Build and run for production
 
 ```bash
 npm run build
 npm start
 ```
 
-## 🔐 Environment variables
+## Environment variables
 
-| Variable | What it is used for |
-| --- | --- |
-| `GEMINI_API_KEY` | Server-side access to Gemini AI features. |
-| `APP_URL` | Public app origin, used for origin checks and password-reset links. |
-| `ALLOWED_ORIGINS` | Optional comma-separated list of additional trusted origins. |
-| `RESEND_API_KEY` | Optional Resend credential for password-reset emails. |
-| `EMAIL_FROM` | Optional sender address for password-reset emails. |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | Optional SMTP configuration if using SMTP instead of Resend. |
+| Variable | Purpose |
+|---|---|
+| `GEMINI_API_KEY` | Server-side access to Gemini AI features |
+| `APP_URL` | Public application origin and password-reset links |
+| `ALLOWED_ORIGINS` | Optional comma-separated list of trusted origins |
+| `RESEND_API_KEY` | Optional Resend credential for password-reset emails |
+| `EMAIL_FROM` | Optional sender address |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | Optional SMTP configuration |
 
-Password-reset email delivery stays disabled until an email provider is configured. The Gemini API key and Resend API key are different credentials.
+Password-reset email delivery remains disabled until an email provider is configured. The Gemini API key and Resend API key are separate credentials.
 
-## 🛡️ Security
+## Security notes
 
-- Keep your real API key in server-side environment variables or your hosting provider's secrets manager.
-- Never commit `.env`, API keys, passwords, or other secrets.
+- Never commit `.env`, API keys, passwords or other secrets.
 - Keep `.env.example` limited to placeholder values.
 - Use HTTPS for public deployments and set `APP_URL` to the exact deployed origin.
-- Check your hosting provider's data-persistence and backup options before relying on it for long-term user data.
+- Review hosting-provider data persistence and backup options before relying on it for long-term user data.
 
-## 🌷 Project status
+## Project status
 
 StyleAI is published and continuing to evolve. Features and design may be refined as the application is tested.
 
-## 👩‍💻 About the creator
+## Creator
 
 **Tandle Sanjana**  
-Computer Science and Engineering (Data Science)
+B.Tech, Computer Science and Engineering (Data Science) · MLRITM
 
 ---
 
 <div align="center">
 
-Made with 💗 and a love for technology, fashion, and creativity.
+Made with care and a love for technology, fashion and creativity.
 
 **StyleAI — Discover your style. Dress with confidence.**
 
