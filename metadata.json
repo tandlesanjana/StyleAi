@@ -1,0 +1,6 @@
+{
+  "name": "StyleAI - Your Personal AI Stylist",
+  "description": "AI-powered fashion styling web app providing personalized outfit recommendations, image styling suggestions, wardrobe manager, and saved looks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
