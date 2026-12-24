@@ -263,6 +263,10 @@ function getGeminiClient(): GoogleGenAI | null {
   return new GoogleGenAI({
     apiKey,
     httpOptions: {
+      // Keep one SDK attempt per model. The app-level fallback below handles model
+      // switching; the SDK's default retries can otherwise add long backoff delays.
+      timeout: 45_000,
+      retryOptions: { attempts: 1 },
       headers: {
         'User-Agent': 'aistudio-build',
       },
@@ -616,8 +620,10 @@ app.post('/api/user/data', requireAuth, userDataRateLimiter, (req: Request, res:
 
 // Active official Gemini models in priority order (fast multimodal primary + lightweight fallback)
 const CANDIDATE_MODELS = [
-  'gemini-4-hydrogen',
+  // Prefer the low-latency model for interactive chat and outfit generation.
   'gemini-3.5-flash-lite',
+  // Keep Hydrogen as a fallback for requests the lightweight model cannot complete.
+  'gemini-4-hydrogen',
 ] as const;
 
 const ALLOWED_IMAGE_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
@@ -823,54 +829,51 @@ async function generateWithFallback(
   let lastError: unknown = null;
 
   for (const model of CANDIDATE_MODELS) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const response = await ai.models.generateContent({
-          model,
-          contents: params.contents,
-          config: params.config,
-        });
+    try {
+      const modelConfig =
+        model === 'gemini-4-hydrogen'
+          ? {
+              ...params.config,
+              // Hydrogen defaults to deeper reasoning; LOW is more responsive
+              // for this interactive styling use case.
+              thinkingConfig: {
+                ...(params.config?.thinkingConfig || {}),
+                thinkingLevel: 'LOW',
+              },
+            }
+          : params.config;
 
-        const text = response?.text?.trim();
-        if (text) {
-          return { text, model };
-        }
-        lastError = new Error('INVALID_AI_RESPONSE: Empty text returned by Gemini model.');
-      } catch (err: unknown) {
-        lastError = err;
-        const errString =
-          err instanceof Error
-            ? err.message
-            : typeof err === 'object' && err !== null
-            ? JSON.stringify(err)
-            : String(err);
-        console.warn(`[Gemini] Attempt ${attempt + 1} with model '${model}' failed:`, sanitizeErrorForLog(err));
+      const response = await ai.models.generateContent({
+        model,
+        contents: params.contents,
+        config: modelConfig,
+      });
 
-        const isNonRetryableAuthError =
-          errString.includes('API_KEY_INVALID') ||
-          errString.includes('PERMISSION_DENIED') ||
-          errString.includes('403');
-        if (isNonRetryableAuthError) {
-          throw err;
-        }
-
-        const isTransient =
-          errString.includes('503') ||
-          errString.includes('UNAVAILABLE') ||
-          errString.includes('429') ||
-          errString.includes('RESOURCE_EXHAUSTED') ||
-          errString.toLowerCase().includes('high demand') ||
-          errString.toLowerCase().includes('unavailable') ||
-          errString.toLowerCase().includes('overloaded');
-
-        if (isTransient && attempt === 0) {
-          await new Promise((r) => setTimeout(r, 700));
-          continue;
-        }
-
-        // Move to next candidate model
-        break;
+      const text = response?.text?.trim();
+      if (text) {
+        return { text, model };
       }
+      lastError = new Error('INVALID_AI_RESPONSE: Empty text returned by Gemini model.');
+    } catch (err: unknown) {
+      lastError = err;
+      const errString =
+        err instanceof Error
+          ? err.message
+          : typeof err === 'object' && err !== null
+          ? JSON.stringify(err)
+          : String(err);
+      console.warn(`[Gemini] Model '${model}' failed; checking fallback:`, sanitizeErrorForLog(err));
+
+      const isNonRetryableAuthError =
+        errString.includes('API_KEY_INVALID') ||
+        errString.includes('PERMISSION_DENIED') ||
+        errString.includes('403');
+      if (isNonRetryableAuthError) {
+        throw err;
+      }
+
+      // Move directly to the next model. The SDK is configured for one attempt,
+      // so a slow or rate-limited primary cannot trigger several hidden retries.
     }
   }
 
