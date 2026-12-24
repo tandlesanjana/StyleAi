@@ -32,10 +32,39 @@ export async function apiFetch(input: string, init: RequestInit = {}): Promise<R
     headers.set('X-CSRF-Token', inMemoryCsrfToken);
   }
 
-  return fetch(input, {
-    ...init,
-    method,
-    headers,
-    credentials: 'include',
-  });
+  // AI requests can take longer than ordinary API calls, but they must never
+  // leave the UI spinner running forever if the server or upstream model stalls.
+  const isAiRequest = input.startsWith('/api/gemini/');
+  if (!isAiRequest) {
+    return fetch(input, {
+      ...init,
+      method,
+      headers,
+      credentials: 'include',
+    });
+  }
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 100_000);
+  const externalSignal = init.signal;
+  const abortFromCaller = () => controller.abort();
+
+  if (externalSignal?.aborted) {
+    controller.abort();
+  } else {
+    externalSignal?.addEventListener('abort', abortFromCaller, { once: true });
+  }
+
+  try {
+    return await fetch(input, {
+      ...init,
+      method,
+      headers,
+      signal: controller.signal,
+      credentials: 'include',
+    });
+  } finally {
+    clearTimeout(timeoutId);
+    externalSignal?.removeEventListener('abort', abortFromCaller);
+  }
 }
