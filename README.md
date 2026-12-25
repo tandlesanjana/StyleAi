@@ -47,7 +47,7 @@ A look at the StyleAI interface and its styling experience.
     <td width="42%" valign="top">
       <img src="./Screenshot%202026-12-24%20171020.png" width="100%" alt="StyleAI application screenshot 3"/>
       <br/><br/>
-      <img src="./Screenshot%202026-12-24%20172917.png" width="100%" alt="StyleAI application screenshot 4"/>
+      <img src="./Screenshot%202026-12-24%20172917.png" width="110%" alt="StyleAI application screenshot 4"/>
     </td>
   </tr>
 </table>
