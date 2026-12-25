@@ -41,7 +41,7 @@ A look at the StyleAI interface and its styling experience.
   <br/><br/>
   <img src="./Screenshot%202026-12-24%20171020.png" width="48%" alt="StyleAI application screenshot 3"/>
   <img src="./Screenshot%202026-12-24%20172917.png" width="48%" alt="StyleAI application screenshot 4"/>
-  <br/><br/>
+  <br/>
   <img src="./Screenshot%202026-12-25%20163703.png" width="48%" alt="StyleAI application screenshot 5"/>
 </div>
 
