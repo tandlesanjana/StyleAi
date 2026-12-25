@@ -35,7 +35,7 @@ Choosing an outfit can be fun — but figuring out what works for an occasion, a
 
 A look at the StyleAI interface and its styling experience.
 
-<table>
+<table width="100%">
   <tr>
     <td width="50%" valign="top">
       <img src="./Screenshot%202026-12-24%20170739.png" width="100%" alt="StyleAI application screenshot 1"/>
