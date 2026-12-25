@@ -81,6 +81,12 @@ A look at the StyleAI interface and its styling experience.
 
 </div>
 
+## 📚 Project Documentation
+
+Explore the extended documentation for the project overview, features, technology stack, application structure, workflow, local setup, and security notes.
+
+[📖 **Read the StyleAI Project Documentation**](./PROJECT_DOCUMENTATION.md)
+
 ## 🗂️ Project structure
 
 ```text
