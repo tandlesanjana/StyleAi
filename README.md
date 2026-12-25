@@ -41,13 +41,13 @@ A look at the StyleAI interface and its styling experience.
       <img src="./Screenshot%202026-12-24%20170739.png" width="100%" alt="StyleAI application screenshot 1"/>
       <br/><br/>
       <img src="./Screenshot%202026-12-24%20170937.png" width="100%" alt="StyleAI application screenshot 2"/>
+      <br/><br/>
+      <img src="./Screenshot%202026-12-25%20163703.png" width="100%" alt="StyleAI application screenshot 5"/>
     </td>
     <td width="50%" valign="top">
       <img src="./Screenshot%202026-12-24%20171020.png" width="100%" alt="StyleAI application screenshot 3"/>
       <br/><br/>
       <img src="./Screenshot%202026-12-24%20172917.png" width="100%" alt="StyleAI application screenshot 4"/>
-      <br/><br/>
-      <img src="./Screenshot%202026-12-25%20163703.png" width="100%" alt="StyleAI application screenshot 5"/>
     </td>
   </tr>
 </table>
