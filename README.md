@@ -31,6 +31,18 @@ Choosing an outfit can be fun — but figuring out what works for an occasion, a
 
 **StyleAI** is an AI-powered fashion styling web application designed to make that process easier and more creative. It combines outfit inspiration, styling guidance and wardrobe organisation in one interface.
 
+## 📸 Application preview
+
+A look at the StyleAI interface and its styling experience.
+
+<div align="center">
+  <img src="./Screenshot%202026-12-24%20170739.png" width="48%" alt="StyleAI application screenshot 1"/>
+  <img src="./Screenshot%202026-12-24%20170937.png" width="48%" alt="StyleAI application screenshot 2"/>
+  <br/><br/>
+  <img src="./Screenshot%202026-12-24%20171020.png" width="48%" alt="StyleAI application screenshot 3"/>
+  <img src="./Screenshot%202026-12-24%20172917.png" width="48%" alt="StyleAI application screenshot 4"/>
+</div>
+
 ## 💫 What you can explore
 
 | Feature | Description |
